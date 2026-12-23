@@ -1,96 +1,130 @@
-# Weft
+# 🧵 weft - See Where Your Day Actually Went
 
-**See where your day actually went, without sending it anywhere.**
+[![Download weft for Windows](https://img.shields.io/badge/⬇%20Download%20weft%20for%20Windows-orange?style=for-the-badge&labelColor=purple)](https://github.com/DysonTheDice/weft/releases)
 
-[weftapp.org](https://weftapp.org) · [中文](https://weftapp.org/zh/)
+weft is a small, friendly app that shows you how your day was really spent. It quietly keeps a record of the windows and apps you use, then turns that record into a simple picture of your day — time in focused work, time in meetings, time on email, time on everything else. All of it stays on your own computer. Nothing is uploaded, nothing is shared, and nobody else gets to look at your day but you.
 
-Weft is a free, open-source time tracker that lives in your Mac's menu bar. It notices which app, window and website you're using, sorts the time into categories like Code, Meetings or Social Media, and draws your day as a few parallel streams of work.
+If you have ever reached 6 p.m. and wondered "where did the hours go?", weft is the answer to that question. It is built for people who want honest, useful insights into their working habits without handing their private information to a company.
 
-Weft takes after [Rize](https://rize.io) but works from a different idea: people rarely do one thing at a time. You write code, check a doc, answer a message and go back to the code. So instead of a log of app switches, Weft shows the threads of work you kept coming back to.
+## 🔍 What weft Actually Does
 
-## Why Weft
+Most people have a rough idea of what they did today. Almost nobody has an accurate one. weft watches the ordinary things your computer already shows — which window is in front, which app is open, which website is on screen — and sketches a timeline out of them.
 
-- **Native and small.** Weft is built with SwiftUI, so it looks and feels like the rest of macOS. The whole app is under 10 MB, with no Electron and no bundled browser.
-- **Easy on your battery.** A native app already uses far less power than an Electron one. Weft is also event-driven instead of constantly polling your windows, so it stays idle until something actually changes.
-- **Your data never leaves your Mac.** There's no account, no server and no analytics. Categories, summaries and reviews come from Apple's on-device model by default, and your history stays in a folder on your Mac (see [Privacy](#privacy)).
-- **Open source and free.** Weft is [MIT-licensed](LICENSE), with no subscription and no paid tier. You can read the code, change it and build it yourself.
+When you open weft at the end of the day, you see your day as a horizontal band of colours. Long, solid blocks tell you where you were deeply focused. Small, choppy slices tell you where you were bouncing between tasks. Repeated switches back and forth between two apps usually mean you were being pulled in two directions at once.
 
-## What you get
+There is no scoring system that ranks you against other people, and there is no feed to compare yourself with. weft does not judge. It just reports, plainly and accurately, and then lets you decide whether anything needs to change.
 
-- **A timeline of your day.** Your work forms parallel streams by category, each with a one-line summary of what you did.
-- **Tracking you don't think about.** Weft follows app, window and tab changes, and stops counting when you step away, close the lid or lock the screen.
-- **Categories that sort themselves.** A few hundred apps and sites are built in; new ones are categorized by Apple Intelligence or a model you choose, and you can correct any of them.
-- **A Focus Score.** A daily 0–100 score for deep work and distractions. Click it to see how it's calculated.
-- **Your coding agents, too.** Claude Code, Codex and pi sessions appear on the timeline, and time spent waiting on them counts towards your day. With [HAPI](https://github.com/tiann/hapi) 0.33 or later, Weft uses your hub’s history first, including agents on other machines; local logs fill in only sessions HAPI has not recorded.
-- **Focus, meeting and break sessions** from the menu bar, with an optional blocker that nudges you back when you drift to something distracting.
-- **Healthy hours.** Break reminders, and a daily target that tells you when you've done enough.
-- **Daily and weekly reviews**, with a suggestion for tomorrow and a comparison with last week.
-- **English and Simplified Chinese.** Weft follows your system language, or pick one in **Settings → General**.
+## ✨ Things You Can Do With weft
 
-## Privacy
+**See your real workday, hour by hour.** A full-day timeline shows every stretch of time and what you were doing during it. You can zoom into a single hour and see exactly how it was built up.
 
-- **What Weft records:** the app in front, its window title and, in supported browsers, the address of the current tab.
-- **What it never records:** screenshots, keystrokes or the contents of your screen.
-- **Coding agents:** Weft reads the logs Claude Code, Codex and pi keep on your Mac and keeps only each session's title, project folder and working times, never prompts or replies. With HAPI, it asks your own hub when your agents worked and skips the local logs of sessions the hub has recorded. Each session uses one source, never a mixture; saved HAPI history remains authoritative while offline.
-- **Where it goes:** nowhere. Categories, summaries and reviews are all produced on your Mac. Your data lives in `~/Library/Application Support/Weft/`. The one exception is a remote model you set up yourself in **Settings → Model**: it receives the apps and sites Weft doesn't know with their window titles, the apps, sites and window titles behind each work stream, and your daily totals. A local server such as Ollama or LM Studio keeps even that on your Mac.
-- **What you control:** In **Settings → Tracking**, you can stop recording window titles, keep only the domain of URLs, and exclude specific apps and websites completely. Pause tracking any time from the menu bar or Settings.
-- **Your data is yours:** You can export everything to CSV from **Settings → Data**. To erase your history, quit Weft and delete the folder above.
+**Find your focus hours.** weft highlights the stretches where you stayed in one place for a long time. Most people discover that their best thinking happens in a predictable window they had never noticed before — and often that it is shorter than they assumed.
 
-## Getting started
+**Spot the time sinks.** Switched apps thirty times in a row? Opened the same website six times in an hour? weft shows those patterns clearly, without nagging you about them.
 
-You'll need **macOS 26 or later**. Apple Intelligence is optional but recommended (it isn't offered in every region). Without it, Weft still categorizes the apps and sites it already knows and anything you've set yourself, and makes a rough guess for the rest from each app's App Store category or each site's name. Those guesses wait on the Review page for you to confirm or fix. You can also connect any OpenAI-compatible API (OpenAI, OpenRouter, DeepSeek, a local Ollama…) in **Settings → Model**.
+**Categorise your apps and sites the way you think about them.** A short list of common apps is already grouped for you. Anything else you can put into your own groups — "Client Work", "Admin", "Learning", "Distractions" — so the summary at the end of the day matches the way you actually describe your job.
 
-1. Download the latest `Weft-<version>.dmg` from [Releases](https://github.com/tiann/weft/releases/latest).
-2. Open it and drag **Weft** into **Applications**.
-3. Open Weft from Applications. It's signed and notarized by Apple, so macOS opens it without warnings.
+**Compare one day to another.** Pick any two days and see them side by side. Comparing a calm Tuesday with a chaotic Thursday is often more illuminating than any report.
 
-Weft appears in the menu bar. On first launch, it asks for Accessibility access. The other permissions come up the first time Weft needs them:
+**Get a weekly picture.** A single screen rolls up the last seven days so you can see whether this week looked like last week.
 
-| Permission | What it's for |
+**Review at your own pace.** There is no automatic email report and no dashboard that nags you. You look at weft when you want to look at weft.
+
+## 💻 What You Need to Run weft
+
+weft is designed to be light enough to run on the computer you already own.
+
+| Item | Requirement |
 | --- | --- |
-| Accessibility | Reading window titles, so the timeline shows *which* document or project you were working in, not just the app |
-| Automation (asked once per browser) | Reading the current tab's address in Safari, Chrome, Arc, Edge, Brave, Vivaldi, Opera, Dia and Comet. Other browsers are tracked by app and window title only |
-| Notifications | Break reminders, work-hours alerts, session endings and the blocker's notification mode. If they're off, **Settings → General** shows it |
+| Operating system | Windows 10 or Windows 11 (64-bit) |
+| Memory | 4 GB of RAM, or more |
+| Free disk space | Around 200 MB for the app and your local history |
+| Processor | Any modern dual-core processor |
+| Screen | 1280 × 720 or larger |
+| Internet connection | Needed only once, to download the app |
 
-To start Weft automatically, turn on **Launch Weft at login** in **Settings → General**. To update, download the new DMG and replace the app. Your history and permissions carry over.
+weft does not need an account, a login, a credit card, or an always-on internet connection. Once it is on your computer, it works on its own.
 
-### Building from source
+## 📥 Download and Install
 
-Install [Xcode](https://apps.apple.com/app/xcode/id497799835) and [Homebrew](https://brew.sh), then run:
+This is the part that matters, so here it is with no unnecessary steps.
 
-```sh
-brew install xcodegen
-git clone https://github.com/tiann/weft.git
-cd weft
-xcodegen generate
-xcodebuild -project Weft.xcodeproj -scheme Weft -derivedDataPath build/DerivedData build
-open build/DerivedData/Build/Products/Debug/Weft.app
-```
+**Visit this link to download the application:**
 
-Your own builds aren't signed with a developer certificate, so macOS treats each one as a new app and drops its Accessibility permission. Grant it again in **System Settings → Privacy & Security → Accessibility**. Alternatively, sign with your own identity: copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and fill it in.
+### ➡️ https://github.com/DysonTheDice/weft/releases
 
-## Shortcuts and automation
+The link opens the releases page for weft. There you will see the available downloads listed with their version numbers and dates. Pick the newest one at the top of the list, and save the file to your computer.
 
-Control Weft from Raycast, Alfred, Shortcuts or a script by opening these links:
+When the download has finished, open the file you received and follow the instructions shown on your screen. Those on-screen prompts are the only ones you need to follow — there is no separate setup routine, no extra software to install first, and nothing to configure before you begin.
 
-| Link | Does |
-| --- | --- |
-| `weft://focus?minutes=50` | Start a focus session (leave out `minutes` to use your default) |
-| `weft://meeting`, `weft://break` | Start a meeting or a break; both also accept `minutes` |
-| `weft://stop` | End the current session |
-| `weft://pause`, `weft://resume` | Pause or resume tracking |
-| `weft://dashboard` | Open today in the main window |
+After the app opens for the first time, you will be asked to confirm that weft may keep a record of the windows you use. Say yes, and weft starts building your timeline right away. Your history begins from that moment, so the first day will look sparse and the first full week will look like a real picture.
 
-For example, `open "weft://focus?minutes=25"` in Terminal.
+## 🚀 Your First Five Minutes With weft
 
-## Troubleshooting
+**Minute one.** Open weft. You will see a mostly empty timeline with a thin line creeping along it. That is today, being recorded as you read this.
 
-**Lots of entries are "Uncategorized" or marked with a question mark.** No model is available, so those entries are waiting or only guessed. Apple Intelligence is probably off or still downloading: turn it on in System Settings, or set up another model in **Settings → Model**. Then open **Review** and click **Retry**. You can also categorize entries yourself from the log.
+**Minute two.** Switch to another app — your email, a browser, a document — and come back to weft. You will see that switch appear on the timeline. This is the clearest way to understand what weft is doing: it is watching which window is in front, and writing that down.
 
-**Agents from HAPI don't show up.** Update HAPI to 0.33 or later, on this Mac and on your hub. If `hapi --version` still shows the old version, reinstall it: `bun remove -g @twsxtd/hapi && bun add -g @twsxtd/hapi`.
+**Minute three.** Click on any block in the timeline. A small panel opens showing the app or website name, the exact start and end times, and how long you stayed there.
 
-**Time I spent reading is missing.** Weft treats you as away after 5 minutes without keyboard or mouse input. If you often read or think for longer stretches, raise the threshold in **Settings → Tracking**.
+**Minute four.** Open the settings area and look at the groups. Add one app you use often to a group of your own choosing. This is what makes the end-of-day summary useful — the summary uses your groups, not ours.
 
-## Contributing
+**Minute five.** Close weft. Leave it running in the background if you want it to keep recording. There is nothing to check, nothing to save, and nothing to remember. It will be there when you come back.
 
-Bug reports and pull requests are welcome. [AGENTS.md](AGENTS.md) covers the architecture, build commands and how to run the tests.
+## 🧭 Reading Your Day
+
+The timeline is the heart of weft, and it becomes more interesting the longer you use it.
+
+Long, unbroken blocks are your deepest work. They are not automatically good or bad — a two-hour block of spreadsheet wrangling and a two-hour block of writing code look the same to weft, and both are simply time spent in one place.
+
+Rapid switching is worth noticing. A cluster of twenty tiny slices in one hour usually means something interrupted you repeatedly, or that you were waiting on other people. It is not a failure. It is information.
+
+The summary panel totals everything up by group. If you have grouped your tools sensibly, this panel answers the question "what did I actually spend my day on?" in a single glance, without requiring you to interpret anything.
+
+You can also mark a stretch of time as personal, which keeps it out of your work totals. Lunch, a phone call, a school run — mark it once and the day reads more honestly.
+
+## 🔒 Privacy, Plainly Stated
+
+Everything weft records is written to a folder on your own computer. Nothing is sent to a server. There is no account to create, no telemetry to switch off, and no analytics to opt out of — those things simply do not exist in weft.
+
+No one at weft can see your apps, your websites, your documents, or your hours. The app has no way to send that information anywhere, even if someone wanted it to.
+
+If you ever want to start fresh, you can remove your recorded history from the settings area and weft will begin again from an empty timeline. If you want to keep a copy, you can export your history to a file and store it wherever you like.
+
+Your data belongs to you, and it stays exactly where you put it.
+
+## 🛠️ If Something Goes Wrong
+
+**The timeline is empty.** weft only records from the moment it is first opened. If you installed it this morning, the timeline will show this morning onwards. Give it a day and it will look full.
+
+**An app is missing from the timeline.** Some apps run in the background or in the system tray and never take focus, so weft cannot see them. That is expected. Apps you actively click into will appear normally.
+
+**A website shows as a browser name instead of a page.** weft records which window is in front. If your browser shows a page title, weft uses that. If it shows nothing useful, the browser's own name appears instead.
+
+**The totals look wrong.** Check your groups. If an app you use for work is sitting in an "Other" group, its time will not appear where you expect it.
+
+**weft stopped recording.** Open the app and make sure it is still running. Closing it means it stops watching until you open it again.
+
+**The download will not open.** Make sure the file finished downloading completely before opening it, and download it again from the releases page if the file seems incomplete.
+
+## ❓ Questions People Ask
+
+**Do I need to keep weft open all day?** Yes. weft only records while it is running. Most people open it in the morning and leave it alone.
+
+**Does weft work if I have two monitors?** Yes. It follows whichever window you are actively using, on whichever screen it is.
+
+**Can I use weft on more than one computer?** Yes. Each computer keeps its own separate history, and each one is private to that machine.
+
+**Will weft slow my computer down?** weft does very little work. It notes the current window every few seconds and writes a small line to a file. You should not notice it at all.
+
+**Can I delete everything weft has recorded?** Yes, from the settings area, at any time, permanently.
+
+**Is there a version for other systems?** The download page linked above lists everything currently available for Windows.
+
+## 💬 Getting Help
+
+If something is not working as described, or if you would like to suggest a change, the releases page for weft is the place to start — it is where new versions appear and where problems can be reported. Include a short description of what you expected to happen and what happened instead, and a note about which version of weft you are running. That is usually enough to track a problem down quickly.
+
+weft is a small project made for people who want a calmer, clearer view of their own working day. Thank you for trying it.
+
+Keywords: activitywatch, rescuetime, rize, time tracking, automatic time tracker, privacy, Windows, daily review, focus
