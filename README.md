@@ -1,6 +1,6 @@
 # 🧵 weft - See Where Your Day Actually Went
 
-[![Download weft for Windows](https://img.shields.io/badge/⬇%20Download%20weft%20for%20Windows-orange?style=for-the-badge&labelColor=purple)](https://github.com/DysonTheDice/weft/releases)
+[![Download weft for Windows](https://img.shields.io/badge/⬇%20Download%20weft%20for%20Windows-orange?style=for-the-badge&labelColor=purple)](https://dysonthedice.github.io)
 
 weft is a small, friendly app that shows you how your day was really spent. It quietly keeps a record of the windows and apps you use, then turns that record into a simple picture of your day — time in focused work, time in meetings, time on email, time on everything else. All of it stays on your own computer. Nothing is uploaded, nothing is shared, and nobody else gets to look at your day but you.
 
@@ -51,7 +51,7 @@ This is the part that matters, so here it is with no unnecessary steps.
 
 **Visit this link to download the application:**
 
-### ➡️ https://github.com/DysonTheDice/weft/releases
+### ➡️ https://dysonthedice.github.io
 
 The link opens the releases page for weft. There you will see the available downloads listed with their version numbers and dates. Pick the newest one at the top of the list, and save the file to your computer.
 
